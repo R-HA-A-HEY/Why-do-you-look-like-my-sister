@@ -1,0 +1,33 @@
+:root {
+}
+
+.my-btn {
+    color: rgb(255, 255, 255);
+    font-size: 38px;
+    -unity-text-outline-width: 1px;
+    background-color: rgb(255, 255, 255);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    margin-top: 16px;
+    margin-right: 16px;
+    margin-bottom: 16px;
+    margin-left: 16px;
+    -unity-text-align: middle-center;
+    padding-top: 10px;
+    padding-right: 12px;
+    padding-bottom: 10px;
+    padding-left: 12px;
+}
+
+.my-btn:active {
+    background-color: rgb(255, 217, 0);
+    font-size: 38px;
+    -unity-text-outline-width: 1px;
+    padding-top: 10px;
+    padding-right: 12px;
+    padding-bottom: 10px;
+    padding-left: 12px;
+    -unity-text-align: middle-center;
+}

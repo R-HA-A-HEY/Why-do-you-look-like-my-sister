@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UIDocuments/StyleSheet/ButtonStyle.uss?fileID=7433441132597879392&amp;guid=343d74cb80105f742941691492f72eed&amp;type=3#ButtonStyle"/>
+    <ui:VisualElement name="View" style="flex-grow: 1; flex-direction: row; flex-shrink: 1; background-image: resource(&quot;UI/Game/未命名-1 [已復原]&quot;);"/>
+</ui:UXML>
