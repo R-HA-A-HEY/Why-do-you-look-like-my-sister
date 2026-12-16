@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="CoverScreen" src="Screens/Cover.uxml" />
+    <ui:Template name="TutorialScreen" src="Screens/Tutorial.uxml" />
+    <ui:Template name="DrawingScreen" src="Screens/Drawing.uxml" />
+    <ui:Template name="SearchScreen" src="Screens/Search.uxml" />
+    <ui:Template name="ResultScreen" src="Screens/Result.uxml" />
+    <ui:Template name="SettingsDialog" src="Screens/Settings.uxml" />
+    <Style src="Demo.uss" />
+
+    <ui:VisualElement name="Shell">
+        <ui:VisualElement name="Frame">
+            <ui:Instance template="CoverScreen" class="full-layer" picking-mode="Ignore" />
+            <ui:Instance template="TutorialScreen" class="full-layer" picking-mode="Ignore" />
+            <ui:Instance template="DrawingScreen" class="full-layer" picking-mode="Ignore" />
+            <ui:Instance template="SearchScreen" class="full-layer" picking-mode="Ignore" />
+            <ui:Instance template="ResultScreen" class="full-layer" picking-mode="Ignore" />
+            <ui:Instance template="SettingsDialog" class="full-layer" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

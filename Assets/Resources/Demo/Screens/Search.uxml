@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Search" class="screen search hidden">
+        <ui:VisualElement class="search-background full-layer" picking-mode="Ignore" />
+        <ui:VisualElement class="search-card">
+            <ui:Label name="SearchTitle" text="正在尋找妹妹" class="serif search-title" />
+            <ui:VisualElement name="SearchPaper" class="search-paper">
+                <ui:VisualElement name="SearchInk" class="search-ink" picking-mode="Ignore" />
+                <ui:VisualElement name="Lens" class="lens" picking-mode="Ignore">
+                    <ui:VisualElement name="SearchLensFallback" class="lens-fallback full-layer" picking-mode="Ignore">
+                        <ui:VisualElement class="lens-rim" picking-mode="Ignore" />
+                        <ui:VisualElement class="lens-handle" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="SearchLensArt" class="lens-art hidden" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="SearchStatus" class="search-status" />
+            <ui:Button name="SearchBack" text="返回畫板" class="ornate hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

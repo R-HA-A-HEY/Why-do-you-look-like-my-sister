@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Drawing" class="screen drawing hidden">
+        <ui:VisualElement class="desk-header row">
+            <ui:Label text="偵探社｜尋人速寫" class="desk-title" />
+            <ui:Button name="DrawingSettings" text="設定" class="paper-button small" />
+        </ui:VisualElement>
+        <ui:VisualElement class="desk-body row">
+            <ui:VisualElement class="phone">
+                <ui:VisualElement class="phone-header row">
+                    <ui:VisualElement class="phone-dot" picking-mode="Ignore" />
+                    <ui:Label text="委託人通話" class="phone-title" />
+                    <ui:Label name="CallProgress" class="call-progress" />
+                </ui:VisualElement>
+                <ui:ScrollView name="Messages" class="messages" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" />
+                <ui:Button name="RetryClues" text="重新連線" class="paper-button strong hidden" />
+            </ui:VisualElement>
+            <ui:VisualElement class="pad">
+                <ui:VisualElement class="row pad-header">
+                    <ui:Label text="尋人啟事" class="pad-title" />
+                    <ui:VisualElement class="row tools">
+                        <ui:Button name="Pen" text="畫筆" class="paper-button small selected" />
+                        <ui:Button name="Eraser" text="橡皮擦" class="paper-button small" />
+                        <ui:Button name="Undo" text="復原" class="paper-button small" />
+                        <ui:Button name="Clear" text="清空" class="paper-button small" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="Sketch" focusable="true" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="row desk-footer">
+            <ui:Label name="DrawingFeedback" class="drawing-feedback" />
+            <ui:Button name="Submit" text="開始尋找委託人的妹妹" class="paper-button strong submit" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

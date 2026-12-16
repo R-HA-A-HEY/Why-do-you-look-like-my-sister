@@ -1,0 +1,8 @@
+{
+  "recognition": false,
+  "portraits": false,
+  "ollamaUrl": "http://127.0.0.1:11434",
+  "comfyPort": 18291,
+  "textModel": "qwen3.5:4b",
+  "visionModel": "gemma4:12b"
+}

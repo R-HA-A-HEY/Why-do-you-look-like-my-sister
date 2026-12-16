@@ -73,3 +73,27 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Local-only AI data
+/AI/config.json*
+/AI/models/
+/AI/runtime/
+/AI/ComfyUI/
+/AI/venv/
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.part
+*.pyc
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+/Assets/_Recovery*
+/UIElementsSchema/
+/.vscode/
