@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Result" class="screen result hidden">
+        <ui:VisualElement name="RevealRoom" class="reveal-room full-layer" picking-mode="Ignore" />
+        <ui:VisualElement name="CandidateBody" class="candidate-body" picking-mode="Ignore" />
+        <ui:VisualElement name="CandidateFace" class="candidate-face" picking-mode="Ignore">
+            <ui:VisualElement name="CandidateInk" class="candidate-ink full-layer" picking-mode="Ignore" />
+            <ui:VisualElement name="CandidateRender" class="candidate-render full-layer" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="TargetCard" class="target-card hidden" picking-mode="Ignore">
+            <ui:VisualElement name="TargetArt" class="target-art" picking-mode="Ignore" />
+            <ui:Label text="目標妹妹" class="target-label" />
+        </ui:VisualElement>
+        <ui:VisualElement name="RevealLens" class="reveal-lens" picking-mode="Ignore" />
+        <ui:VisualElement name="DetectiveHands" class="detective-hands full-layer" picking-mode="Ignore" />
+        <ui:VisualElement name="Verdict" class="verdict full-layer hidden" picking-mode="Ignore">
+            <ui:VisualElement class="result-heading" picking-mode="Ignore">
+                <ui:Label name="Outcome" class="serif result-title" />
+                <ui:Label name="Reaction" class="serif reaction" />
+                <ui:Label name="PortraitMode" class="reaction" />
+            </ui:VisualElement>
+            <ui:VisualElement class="result-actions">
+                <ui:Label name="Score" class="serif score" />
+                <ui:Label name="MatchDetails" class="match-details" />
+                <ui:Button name="PlayAgain" text="再接一案" class="ornate serif primary-button" />
+                <ui:Button name="GoHome" text="返回封面" class="plain-link" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

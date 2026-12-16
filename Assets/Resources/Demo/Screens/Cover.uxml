@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Cover" class="screen cover">
+        <ui:VisualElement name="CoverArt" class="cover-art full-layer" picking-mode="Ignore" />
+        <ui:VisualElement class="cover-actions">
+            <ui:VisualElement class="accept-shadow" picking-mode="Ignore" />
+            <ui:Button name="Accept" text="接下委託" class="ornate accept serif" />
+        </ui:VisualElement>
+        <ui:Button name="OpenSettings" text="設定" class="ornate settings-link" />
+    </ui:VisualElement>
+</ui:UXML>

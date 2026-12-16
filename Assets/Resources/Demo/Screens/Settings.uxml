@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Settings" class="screen modal hidden">
+        <ui:VisualElement class="settings-card">
+            <ui:Label text="設定" class="serif settings-title" />
+            <ui:Slider name="VoiceVolume" label="委託人語音" low-value="0" high-value="1" />
+            <ui:Slider name="EffectsVolume" label="通話及揭曉音效" low-value="0" high-value="1" />
+            <ui:Toggle name="ShowText" label="顯示通話文字" />
+            <ui:DropdownField name="ClueModel" label="下局口述線索" />
+            <ui:DropdownField name="VisionModel" label="辨識手繪畫像" />
+            <ui:Label name="ModeNote" text="選擇模型可讓 AI 改寫線索。畫像辨識使用本機 Ollama。" class="settings-note" />
+            <ui:Button name="CloseSettings" text="完成" class="ornate primary-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

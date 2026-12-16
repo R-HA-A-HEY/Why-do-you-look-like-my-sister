@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="Tutorial" class="screen tutorial hidden">
+        <ui:VisualElement class="tutorial-background full-layer" picking-mode="Ignore" />
+        <ui:VisualElement class="tutorial-caller" picking-mode="Ignore" />
+        <ui:Label text="尋親委託" class="serif tutorial-title" picking-mode="Ignore" />
+        <ui:VisualElement class="dialog">
+            <ui:Label text="委託人" class="dialog-speaker" />
+            <ui:Label name="TutorialLine" class="dialog-line" />
+            <ui:Label text="點擊畫面繼續" class="dialog-hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
