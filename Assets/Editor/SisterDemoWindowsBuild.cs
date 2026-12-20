@@ -18,6 +18,17 @@ public static class SisterDemoWindowsBuild
         PlayerSettings.defaultIsNativeResolution = true;
 
         SisterUiSmoke.Run();
+        var voice = typeof(SisterDemo.SisterDemoController).Assembly.GetType("SisterDemo.DemoVoice", true);
+        var paths = (System.Collections.Generic.Dictionary<string, string>)
+            voice.GetMethod("RecordingPaths").Invoke(null, null);
+        if (paths.Count != 23) throw new InvalidOperationException("Expected 23 voice lines.");
+        foreach (var path in paths.Values)
+        {
+            var clip = Resources.Load<AudioClip>(path);
+            if (!clip || clip.length < 0.5f || clip.channels != 1)
+                throw new InvalidOperationException("Missing or invalid voice: " + path);
+        }
+        Debug.Log("VOICE_B_OK 23 recordings");
         VerifyRevealLayers();
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {

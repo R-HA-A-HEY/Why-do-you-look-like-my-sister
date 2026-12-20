@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -35,11 +36,31 @@ try {
         private Coroutine playback;
         private Process synthesizer;
         private string waveFile;
+        private bool ownsClip;
+        private Dictionary<string, string> recordings;
+
+        public static Dictionary<string, string> RecordingPaths()
+        {
+            var catalog = JsonUtility.FromJson<CaseCatalog>(Resources.Load<TextAsset>("Demo/Cases").text);
+            const string folder = "Demo/VoiceB/";
+            var paths = new Dictionary<string, string>
+            {
+                { "這就是我妹妹！", folder + "success" },
+                { "這真的是我妹妹嗎？", folder + "failure" }
+            };
+            for (int i = 0; i < catalog.opening.Length; i++)
+                paths.Add(catalog.opening[i], folder + "opening_" + (i + 1));
+            foreach (var group in catalog.groups)
+                foreach (var option in group.options)
+                    paths.Add(option.line, folder + option.id);
+            return paths;
+        }
 
         private void Awake()
         {
             source = GetComponent<AudioSource>();
             source.playOnAwake = false;
+            recordings = RecordingPaths();
         }
 
         public void SetVolume(float volume) => source.volume = volume;
@@ -52,8 +73,10 @@ try {
 
         private IEnumerator PlayLine(string line, Action unavailable, Action finished)
         {
-            if (Application.platform == RuntimePlatform.WindowsPlayer ||
-                Application.platform == RuntimePlatform.WindowsEditor)
+            if (recordings.TryGetValue(line, out string path))
+                clip = Resources.Load<AudioClip>(path);
+            if (clip == null && (Application.platform == RuntimePlatform.WindowsPlayer ||
+                Application.platform == RuntimePlatform.WindowsEditor))
                 yield return Synthesize(line);
 
             if (clip != null)
@@ -96,7 +119,10 @@ try {
             using var request = UnityWebRequestMultimedia.GetAudioClip(new Uri(waveFile).AbsoluteUri, AudioType.WAV);
             yield return request.SendWebRequest();
             if (request.result == UnityWebRequest.Result.Success)
+            {
                 clip = DownloadHandlerAudioClip.GetContent(request);
+                ownsClip = true;
+            }
             RemoveWaveFile();
         }
 
@@ -139,8 +165,9 @@ try {
                 source.Stop();
                 source.clip = null;
             }
-            if (clip != null)
+            if (ownsClip && clip != null)
                 Destroy(clip);
+            ownsClip = false;
             clip = null;
         }
 

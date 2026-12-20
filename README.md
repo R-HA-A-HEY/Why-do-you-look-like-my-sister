@@ -6,13 +6,13 @@
 
 委託人要找失散多年的妹妹。你是接電話的偵探，手邊只有一張白紙。聽完四條線索，畫出你想像中的人，再看看坐到對面的人有多像。
 
-[下載 Windows 試玩版](https://github.com/R-HA-A-HEY/Why-do-you-look-like-my-sister/releases/tag/v0.1.0-preview.1) · [安裝 AI](Docs/AI_SETUP.md) · [串接 API](Docs/API.md) · [程式架構](Docs/ARCHITECTURE.md)
+[下載 Windows 試玩版](https://github.com/R-HA-A-HEY/Why-do-you-look-like-my-sister/releases/tag/v0.1.0-preview.2) · [安裝 AI](Docs/AI_SETUP.md) · [串接 API](Docs/API.md) · [程式架構](Docs/ARCHITECTURE.md)
 
 ## 三分鐘開始
 
 1. 從上方發行頁下載 **SisterDetective-Windows-x64.zip**，將整包解壓縮至可寫入的短路徑，例如 D:\Sister。GitHub 自動提供的 Source code 是 Unity 原始碼。
 2. 直接執行 **StartGame.bat** 進入離線展示。想用 AI 時先執行 **CheckEnvironment.bat** 與 **Install.bat**。遊戲執行中變更模式需重開。
-3. 按「接下委託」。教學會自動播放，點一下可提前換句。通話時用滑鼠畫出髮型、眼睛、嘴巴與臉上記號，四句播完後送出。沒有 Windows 中文語音時請保留字幕。
+3. 按「接下委託」。教學會自動播放，點一下可提前換句。通話時用滑鼠畫出髮型、眼睛、嘴巴與臉上記號，四句播完後送出。選「照講稿播放」即可聽到 B 版配音。
 
 | 模式 | 選項 | 揭曉 |
 |---|---|---|
@@ -30,7 +30,7 @@
 
 ## AI 如何參與遊戲
 
-每局從 5 種髮型、5 種眼部造型、5 種嘴型、3 種記號抽出一組，共 375 種組合。預設使用手寫講稿，在 AI 模式的設定裡可選 Qwen 改寫下一局線索。語音由 Windows 合成。
+每局從 5 種髮型、5 種眼部造型、5 種嘴型、3 種記號抽出一組，共 375 種組合。預設使用手寫講稿，在 AI 模式的設定裡可選 Qwen 改寫下一局線索。固定台詞內建 23 段 B 版普通話配音（Qwen3-TTS 合成），包含 3 段教學、18 段線索和 2 種結局。只有未配音的新台詞或音檔缺失時才使用 Windows 中文語音，無法合成時請開啟字幕。
 
 ```mermaid
 flowchart LR

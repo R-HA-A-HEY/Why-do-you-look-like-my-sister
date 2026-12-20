@@ -6,7 +6,7 @@
 | Assets/Resources/Demo | Demo.uxml 組合六個畫面，Demo.uss 負責樣式，Cases.json 收錄特徵與講稿 |
 | Assets/Script/Demo/SisterDemoController.cs | 接案、教學、通話、送出、評分與揭曉 |
 | CaseCatalog.cs、DemoSketchBoard.cs | 隨機出題、滑鼠輸入、匯出辨識 PNG 與透明原稿 |
-| DemoVoice.cs、SketchIcons.cs | Windows 中文語音及工具列圖示 |
+| DemoVoice.cs、SketchIcons.cs | Resources/Demo/VoiceB 依台詞載入錄音，動態台詞以 Windows 語音備援。SketchIcons 負責工具列圖示 |
 | GameConfig.cs、LocalCaseAi.cs | 讀取本機設定與呼叫 Ollama |
 | LocalPortrait.cs、Assets/StreamingAssets/reveal.py | 由子行程啟動 ComfyUI、生成 384 px 肖像、去背及對齊下巴 |
 | RevealPortrait.cs | 生圖失敗時依已辨識的造型合成立繪，髮型未知則保留原稿 |
@@ -26,7 +26,7 @@ $unity = 'C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe'
 & $unity -batchmode -nographics -quit -projectPath "$PWD" -buildTarget Win64 -executeMethod SisterDemoWindowsBuild.Run -logFile "$PWD\Build.log"
 ```
 
-Assets/Editor 內的建置工具會檢查場景綁定、資源及包含 unknown 的 864 組備援組合。檢查日誌中的 SISTER_UI_SMOKE_OK、SISTER_REVEAL_LAYERS_OK 和最終 Succeeded。這些測試不代表 AI 辨識準確率。
+Assets/Editor 內的建置工具會檢查 23 段配音、場景綁定、資源及包含 unknown 的 864 組備援組合。檢查日誌中的 SISTER_UI_SMOKE_OK、SISTER_REVEAL_LAYERS_OK 和最終 Succeeded。這些測試不代表 AI 辨識準確率。
 
 發行時保留 exe、兩個必要資料目錄 D3D12 和 MonoBleedingEdge、SisterDetective_Data、根目錄 DLL 和 UnityCrashHandler64.exe。再複製根目錄四個 bat、Setup、AI/config.example.json、AI/requirements.txt、README.md、Docs 和封面。排除測試程式、DoNotShip、個人設定與模型。
 

@@ -34,6 +34,6 @@ ollama pull qwen3.5:4b
 ## 排錯與清理
 
 - 安裝失敗會保留原模式。校驗失敗時移開錯誤訊息指定的檔案後重試。遇到 winget 找不到指令，請安裝 Windows 應用程式安裝程式或先手動安裝相依工具。
-- 只有文字時，檢查 Windows 中文語音套件。辨識失敗可保留原稿返回畫板。顯示生圖失敗時先看 AI/runtime/game-server.log，再檢查 CUDA、模型與埠號。
+- 固定講稿使用內建配音。AI 改寫後只有文字時，檢查 Windows 中文語音套件。辨識失敗可保留原稿返回畫板。顯示生圖失敗時先看 AI/runtime/game-server.log，再檢查 CUDA、模型與埠號。
 - 關閉遊戲後本機服務可能繼續運作。草稿和生成結果可能暫存在 AI/runtime、ComfyUI/temp 或 Unity 快取。分享前請勿打包整個安裝目錄。
 - 移除時先關閉遊戲及該副本啟動的 ComfyUI，再移除解壓縮目錄。共用 Ollama、Python、Git 與系統快取不會一起移除。
