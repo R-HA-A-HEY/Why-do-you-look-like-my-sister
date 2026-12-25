@@ -16,7 +16,8 @@ namespace SisterDemo
         private Vector2 previous;
         private int pointer = -1;
 
-        public System.Action<float, bool> Motion;
+        public System.Action<bool> Motion;
+        public System.Action Lift;
         public bool Erasing { get; set; }
         public bool HasUndo => undo.Count > 0;
 
@@ -32,7 +33,8 @@ namespace SisterDemo
             surface.RegisterCallback<PointerDownEvent>(BeginStroke);
             surface.RegisterCallback<PointerMoveEvent>(ContinueStroke);
             surface.RegisterCallback<PointerUpEvent>(EndStroke);
-            surface.RegisterCallback<PointerCaptureOutEvent>(_ => pointer = -1);
+            surface.RegisterCallback<PointerCaptureOutEvent>(evt => EndContact(evt.pointerId));
+            surface.RegisterCallback<PointerCancelEvent>(evt => EndContact(evt.pointerId));
         }
 
         private static RenderTexture NewSurface()
@@ -116,7 +118,7 @@ namespace SisterDemo
             if (evt.pointerId != pointer)
                 return;
             Vector2 next = Uv(evt.localPosition);
-            Motion?.Invoke(Vector2.Distance(previous, next) / Mathf.Max(.001f, Time.unscaledDeltaTime), Erasing);
+            if (next != previous) Motion?.Invoke(Erasing);
             Stroke(previous, next);
             previous = next;
         }
@@ -126,7 +128,14 @@ namespace SisterDemo
             if (evt.pointerId != pointer)
                 return;
             Stroke(previous, Uv(evt.localPosition));
-            surface.ReleasePointer(pointer);
+            EndContact(evt.pointerId);
+            surface.ReleasePointer(evt.pointerId);
+        }
+
+        private void EndContact(int id)
+        {
+            if (id != pointer) return;
+            Lift?.Invoke();
             pointer = -1;
         }
 

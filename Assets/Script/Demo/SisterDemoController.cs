@@ -57,6 +57,7 @@ namespace SisterDemo
             voice = gameObject.AddComponent<DemoVoice>();
             sound = gameObject.AddComponent<GameSound>();
             board.Motion = sound.Stroke;
+            board.Lift = sound.StopStroke;
             bodyFont = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft JhengHei", "Noto Sans TC", "Arial" }, 32);
             titleFont = Font.CreateDynamicFontFromOSFont(new[] { "MingLiU", "Noto Serif TC", "Microsoft JhengHei" }, 32);
             root.Query<TextElement>().ForEach(StyleFont);

@@ -14,9 +14,9 @@
 
 ## 語音與音效
 
-B 版 23 段委託人配音由 Qwen3-TTS 合成。音效為 Freesound CC0 預覽檔，經裁切、淡入淡出及音量調整。下列編號對應 fx01 至 fx15。
+B 版 23 段委託人配音由 Qwen3-TTS 合成。除 07–09 外，音效為 Freesound CC0 預覽檔，經裁切、淡入淡出及音量調整。下列編號對應 fx01 至 fx15。
 
-音效｜Freesound HQ previews · CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/  
+Freesound 音效｜HQ previews · CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/<br>
 01_UI_按鈕 — CAT-FOX_ALEX  
 https://freesound.org/people/CAT-FOX_ALEX/sounds/887948/  
 02_UI_接下委託蓋章 — eddies2000  
@@ -29,12 +29,9 @@ https://freesound.org/people/CHallSmith/sounds/870608/
 https://freesound.org/people/FlatHill/sounds/211451/  
 06_電話_掛斷 — loganzsound  
 https://freesound.org/people/loganzsound/sounds/774256/  
-07_畫板_鉛筆 — groupe1bts  
-https://freesound.org/people/groupe1bts/sounds/448968/  
-08_畫板_橡皮擦 — 123jorre456  
-https://freesound.org/people/123jorre456/sounds/46627/  
-09_畫板_揉紙 — OwlStorm  
-https://freesound.org/people/OwlStorm/sounds/151231/  
+07_畫板_鉛筆 — OpenAI Sound 原創石墨筆摩擦聲，裁切與循環處理<br>
+08_畫板_橡皮擦 — OpenAI Sound 原創橡皮擦摩擦聲，裁切與循環處理<br>
+09_工具列_點擊 — [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) click_003，CC0<br>
 10_搜尋_放大鏡 — Kinoton  
 https://freesound.org/people/Kinoton/sounds/427979/  
 11_搜尋_時鐘 — AppleCorey  
