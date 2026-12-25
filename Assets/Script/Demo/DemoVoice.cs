@@ -37,6 +37,7 @@ try {
         private Process synthesizer;
         private string waveFile;
         private bool ownsClip;
+        public bool IsSpeaking => source != null && source.isPlaying;
         private Dictionary<string, string> recordings;
 
         public static Dictionary<string, string> RecordingPaths()

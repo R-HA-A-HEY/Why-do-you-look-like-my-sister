@@ -6,7 +6,7 @@
 
 委託人要找失散多年的妹妹。你是接電話的偵探，手邊只有一張白紙。聽完四條線索，畫出你想像中的人，再看看坐到對面的人有多像。
 
-[下載 Windows 試玩版](https://github.com/R-HA-A-HEY/Why-do-you-look-like-my-sister/releases/tag/v0.1.0-preview.2) · [安裝 AI](Docs/AI_SETUP.md) · [串接 API](Docs/API.md) · [程式架構](Docs/ARCHITECTURE.md)
+[下載 Windows 試玩版](https://github.com/R-HA-A-HEY/Why-do-you-look-like-my-sister/releases/tag/v0.1.0-preview.3) · [安裝 AI](Docs/AI_SETUP.md) · [串接 API](Docs/API.md) · [程式架構](Docs/ARCHITECTURE.md)
 
 ## 三分鐘開始
 
@@ -19,6 +19,10 @@
 | 離線展示 | 預設或 6 | 原稿與示範結局，明確標示未評分 |
 | AI 辨識 | 2 | Ollama 辨識原稿，顯示四項比對結果 |
 | 完整 AI | 1 | 加上本機 Z-Image Turbo 肖像與去背合成 |
+
+## 音量設定
+
+背景音樂、遊戲音效與委託人語音可分開調整。預設為 35%、45%、85%。語音播放期間，配樂會自動降至原音量的 28%。[音訊來源與配樂替換](Docs/AUDIO.md)
 
 ## 遊戲畫面
 

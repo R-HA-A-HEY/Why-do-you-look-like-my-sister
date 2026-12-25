@@ -22,7 +22,7 @@ public static class SisterUiSmoke
             "Clear", "DrawingFeedback", "Submit", "Search", "SearchTitle", "SearchStatus", "SearchInk", "Lens", "SearchLensArt",
             "SearchLensFallback", "SearchBack", "Result", "CandidateFace", "CandidateBody", "CandidateInk", "CandidateRender",
             "TargetCard", "TargetArt", "RevealLens", "DetectiveHands", "Verdict", "Outcome", "Reaction", "Score", "MatchDetails", "PlayAgain", "GoHome",
-            "Settings", "VoiceVolume", "EffectsVolume", "ShowText", "ClueModel", "VisionModel", "CloseSettings"
+            "Settings", "VoiceVolume", "MusicVolume", "EffectsVolume", "ShowText", "ClueModel", "VisionModel", "CloseSettings"
         };
         foreach (string name in names)
             Require(root.Query<VisualElement>(name).ToList().Count == 1, "Exactly one UI element named " + name);
@@ -52,6 +52,7 @@ public static class SisterUiSmoke
             throw new InvalidOperationException(description);
     }
 }
+
 
 
 

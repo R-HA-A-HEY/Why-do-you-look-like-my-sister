@@ -29,6 +29,11 @@ public static class SisterDemoWindowsBuild
                 throw new InvalidOperationException("Missing or invalid voice: " + path);
         }
         Debug.Log("VOICE_B_OK 23 recordings");
+        foreach (var name in new[] { "Cover", "Tutorial", "Drawing", "Search", "Result" })
+            if (!Resources.Load<AudioClip>("Demo/Sound/" + name)) throw new InvalidOperationException(name);
+        for (int i = 1; i <= 15; i++)
+            if (!Resources.Load<AudioClip>("Demo/Sound/fx" + i.ToString("00"))) throw new InvalidOperationException("fx" + i);
+        Debug.Log("SOUND_OK 5 loops and 15 cues");
         VerifyRevealLayers();
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
@@ -89,5 +94,6 @@ public static class SisterDemoWindowsBuild
         Debug.Log($"SISTER_REVEAL_LAYERS_OK {checkedCases} combinations, including unknown traits.");
     }
 }
+
 
 

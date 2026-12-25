@@ -16,6 +16,7 @@ namespace SisterDemo
         private Vector2 previous;
         private int pointer = -1;
 
+        public System.Action<float, bool> Motion;
         public bool Erasing { get; set; }
         public bool HasUndo => undo.Count > 0;
 
@@ -115,6 +116,7 @@ namespace SisterDemo
             if (evt.pointerId != pointer)
                 return;
             Vector2 next = Uv(evt.localPosition);
+            Motion?.Invoke(Vector2.Distance(previous, next) / Mathf.Max(.001f, Time.unscaledDeltaTime), Erasing);
             Stroke(previous, next);
             previous = next;
         }

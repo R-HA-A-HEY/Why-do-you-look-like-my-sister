@@ -19,9 +19,8 @@ namespace SisterDemo
         private ScrollView messages;
         private DemoSketchBoard board;
         private DemoVoice voice;
-        private AudioSource effects;
-        private AudioClip connectionTone;
-        private AudioClip revealTone;
+        private GameSound sound;
+        private Coroutine incoming;
         private Font bodyFont;
         private Font titleFont;
         private CaseCatalog catalog;
@@ -56,10 +55,8 @@ namespace SisterDemo
             messages = Ui<ScrollView>("Messages");
             board = new DemoSketchBoard(Ui<VisualElement>("Sketch"), painterShader);
             voice = gameObject.AddComponent<DemoVoice>();
-            effects = gameObject.AddComponent<AudioSource>();
-            effects.playOnAwake = false;
-            connectionTone = MakeTone("Incoming call", 392, 523);
-            revealTone = MakeTone("Reveal", 523, 659);
+            sound = gameObject.AddComponent<GameSound>();
+            board.Motion = sound.Stroke;
             bodyFont = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft JhengHei", "Noto Sans TC", "Arial" }, 32);
             titleFont = Font.CreateDynamicFontFromOSFont(new[] { "MingLiU", "Noto Serif TC", "Microsoft JhengHei" }, 32);
             root.Query<TextElement>().ForEach(StyleFont);
@@ -89,7 +86,7 @@ namespace SisterDemo
         }
 
         private T Ui<T>(string name) where T : VisualElement => root.Q<T>(name);
-        private void Bind(string name, Action action) => Ui<Button>(name).clicked += action;
+        private void Bind(string name, Action action) => Ui<Button>(name).clicked += () => { sound.Button(name); action(); };
         private void Text(string name, string value) => Ui<Label>(name).text = value;
         private void Visible(string name, bool shown) => Ui<VisualElement>(name).EnableInClassList("hidden", !shown);
         private void Enabled(string name, bool enabled) => Ui<Button>(name).SetEnabled(enabled);
@@ -104,6 +101,7 @@ namespace SisterDemo
         private void Show(string name)
         {
             voice.StopSpeech();
+            sound.Scene(name);
             screen?.AddToClassList("hidden");
             screen = Ui<VisualElement>(name);
             screen.RemoveFromClassList("hidden");
@@ -123,11 +121,18 @@ namespace SisterDemo
                 PlayerPrefs.SetFloat("SisterDemo.Voice", evt.newValue);
             });
 
+            var musicVolume = Ui<Slider>("MusicVolume");
+            sound.MusicVolume = musicVolume.value = PlayerPrefs.GetFloat("SisterDemo.Music", .35f);
+            musicVolume.RegisterValueChangedCallback(evt =>
+            {
+                sound.MusicVolume = evt.newValue;
+                PlayerPrefs.SetFloat("SisterDemo.Music", evt.newValue);
+            });
             var effectsVolume = Ui<Slider>("EffectsVolume");
-            effects.volume = effectsVolume.value = PlayerPrefs.GetFloat("SisterDemo.Effects", .45f);
+            sound.EffectsVolume = effectsVolume.value = PlayerPrefs.GetFloat("SisterDemo.Effects", .45f);
             effectsVolume.RegisterValueChangedCallback(evt =>
             {
-                effects.volume = evt.newValue;
+                sound.EffectsVolume = evt.newValue;
                 PlayerPrefs.SetFloat("SisterDemo.Effects", evt.newValue);
             });
 
@@ -176,6 +181,18 @@ namespace SisterDemo
             NewCase();
             Show("Tutorial");
             tutorialIndex = 0;
+            Text("TutorialLine", "委託人來電中…");
+            incoming = StartCoroutine(Ring());
+        }
+
+        private IEnumerator Ring()
+        {
+            yield return new WaitForSecondsRealtime(.3f);
+            sound.Phone(4);
+            yield return new WaitForSecondsRealtime(1.18f);
+            sound.Phone(5);
+            yield return new WaitForSecondsRealtime(.36f);
+            incoming = null;
             PlayTutorialLine();
         }
 
@@ -204,6 +221,14 @@ namespace SisterDemo
 
         private void NextTutorialLine()
         {
+            if (incoming != null)
+            {
+                StopCoroutine(incoming);
+                incoming = null;
+                sound.EndCallIntro();
+                PlayTutorialLine();
+                return;
+            }
             if (tutorialIndex + 1 == catalog.opening.Length)
             {
                 EnterCall();
@@ -245,7 +270,6 @@ namespace SisterDemo
         private void EnterCall()
         {
             Show("Drawing");
-            effects.PlayOneShot(connectionTone);
             StartCallIfReady();
         }
 
@@ -260,7 +284,10 @@ namespace SisterDemo
         private void NextClue()
         {
             if (revealedClues >= clues.Length)
+            {
+                sound.Cue(6);
                 return;
+            }
             string line = clues[revealedClues++];
             RefreshCall();
             voice.Speak(line, () =>
@@ -357,6 +384,7 @@ namespace SisterDemo
                 searching = false;
                 Text("SearchTitle", "比對暫停");
                 Text("SearchStatus", error);
+                sound.PauseSearch();
                 Visible("Lens", false);
                 Visible("SearchBack", true);
                 yield break;
@@ -407,12 +435,16 @@ namespace SisterDemo
 
             Visible("TargetCard", false);
             Visible("Verdict", false);
+            sound.PauseSearch();
+            sound.Cue(12);
+            yield return new WaitForSecondsRealtime(.78f);
             Show("Result");
             yield return new WaitForSecondsRealtime(.65f);
 
             if (rendered)
             {
-                const float duration = .58f;
+                sound.Cue(14, .27f);
+                const float duration = .78f;
                 for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
                 {
                     float blend = Mathf.SmoothStep(0, 1, elapsed / duration);
@@ -424,6 +456,7 @@ namespace SisterDemo
                 candidateRender.style.opacity = 1;
             }
 
+            sound.Cue(3);
             Visible("TargetCard", true);
             yield return new WaitForSecondsRealtime(.55f);
 
@@ -438,9 +471,11 @@ namespace SisterDemo
                 Text("Score", "離線展示");
                 Text("MatchDetails", "未評分・僅供體驗");
             }
+            if (success) sound.Cue(13);
+            else sound.Scratch();
             Visible("Verdict", true);
-            effects.PlayOneShot(revealTone);
-            voice.Speak(reaction);
+            yield return new WaitForSecondsRealtime(success ? .33f : .93f);
+            if (screen?.name == "Result") voice.Speak(reaction);
         }
 
         private static void AddFeatureLayer(VisualElement portrait, string asset)
@@ -461,31 +496,12 @@ namespace SisterDemo
             lens.style.top = 99 + Mathf.Sin(t * 1.25f) * 65;
         }
 
-        private static AudioClip MakeTone(string name, float firstNote, float secondNote)
-        {
-            const int rate = 22050;
-            var samples = new float[rate / 2];
-            for (int i = 0; i < samples.Length; i++)
-            {
-                float time = (float)i / rate;
-                float note = time < .25f ? firstNote : secondNote;
-                float phase = time % .25f;
-                float envelope = Mathf.Min(phase * 55, 1f) * Mathf.Exp(-phase * 16);
-                samples[i] = .32f * Mathf.Sin(2 * Mathf.PI * note * phase) * envelope;
-            }
-            AudioClip tone = AudioClip.Create(name, samples.Length, 1, rate, false);
-            tone.SetData(samples, 0);
-            return tone;
-        }
-
         private void OnDestroy()
         {
             if (generated != null) Destroy(generated);
             PlayerPrefs.Save();
             board?.Dispose();
             if (playerInk != null) Destroy(playerInk);
-            if (connectionTone != null) Destroy(connectionTone);
-            if (revealTone != null) Destroy(revealTone);
             if (bodyFont != null) Destroy(bodyFont);
             if (titleFont != null) Destroy(titleFont);
         }
